@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Huawei ICT — Cloud Track Quiz (EN)</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;700&display=swap');
+
+:root {
+  --bg: #04080f;
+  --bg2: #080e1a;
+  --surface: #0c1525;
+  --surface2: #111e33;
+  --border: #1a2e4a;
+  --border2: #243d60;
+  --red: #e8001a;
+  --red2: #ff1a35;
+  --blue: #00aaff;
+  --blue2: #40c8ff;
+  --green: #00e676;
+  --yellow: #ffcc00;
+  --orange: #ff7a00;
+  --text: #c8ddf0;
+  --text2: #8aabcc;
+  --text3: #4a6888;
+  --white: #f0f8ff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Grid background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,170,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,170,255,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Glow orb */
+body::after {
+  content: '';
+  position: fixed;
+  top: -200px; left: 50%;
+  transform: translateX(-50%);
+  width: 800px; height: 400px;
+  background: radial-gradient(ellipse, rgba(232,0,26,0.08) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wrap { position: relative; z-index: 1; }
+
+/* ── HEADER ── */
+header {
+  padding: 0 40px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(4,8,15,0.9);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.h-logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.h-diamond {
+  width: 38px; height: 38px;
+  background: var(--red);
+  transform: rotate(45deg);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.h-diamond span {
+  transform: rotate(-45deg);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 13px;
+  font-weight: 900;
+  color: white;
+}
+
+.h-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--white);
+  line-height: 1;
+}
+.h-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--red);
+  letter-spacing: 2px;
+  margin-top: 3px;
+}
+
+.h-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.h-stat {
+  text-align: right;
+}
+.h-stat-val {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+}
+.h-stat-val.c { color: var(--green); }
+.h-stat-val.w { color: var(--red); }
+.h-stat-val.t { color: var(--blue); }
+.h-stat-lbl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--text3);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.timer-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.timer-ring {
+  width: 48px; height: 48px;
+  position: relative;
+}
+.timer-ring svg {
+  transform: rotate(-90deg);
+  width: 48px; height: 48px;
+}
+.timer-ring circle {
+  fill: none;
+  stroke-width: 3;
+}
+.timer-track { stroke: var(--border2); }
+.timer-fill {
+  stroke: var(--blue);
+  stroke-linecap: round;
+  stroke-dasharray: 126;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1s linear, stroke 0.3s;
+}
+.timer-num {
+  position: absolute;
+  inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+/* ── MAIN ── */
+.main {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+/* ── SCREENS ── */
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ── INTRO SCREEN ── */
+.intro-hero {
+  text-align: center;
+  padding: 60px 0 40px;
+}
+
+.intro-badge {
+  display: inline-block;
+  background: rgba(232,0,26,0.15);
+  border: 1px solid rgba(232,0,26,0.4);
+  color: var(--red2);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+  padding: 6px 18px;
+  border-radius: 2px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.intro-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(28px, 5vw, 48px);
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+.intro-title span { color: var(--red); }
+
+.intro-desc {
+  font-size: 16px;
+  color: var(--text2);
+  max-width: 500px;
+  margin: 0 auto 48px;
+  line-height: 1.7;
+}
+
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 40px;
+}
+
+.topic-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.topic-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--border2);
+  transition: background 0.2s;
+}
+
+.topic-card:hover,
+.topic-card.selected {
+  border-color: var(--blue);
+  background: rgba(0,170,255,0.06);
+}
+.topic-card.selected::before { background: var(--blue); }
+
+.topic-card.sel-all {
+  border-color: var(--red);
+  background: rgba(232,0,26,0.06);
+}
+.topic-card.sel-all::before { background: var(--red); }
+
+.tc-icon {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+.tc-name {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+.tc-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text3);
+}
+.tc-check {
+  position: absolute;
+  top: 12px; right: 12px;
+  width: 20px; height: 20px;
+  border: 1px solid var(--border2);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  transition: all 0.2s;
+}
+.topic-card.selected .tc-check {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: white;
+}
+
+.start-options {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.opt-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-width: 140px;
+}
+.opt-box:hover, .opt-box.active {
+  border-color: var(--yellow);
+  background: rgba(255,204,0,0.06);
+}
+.opt-box-lbl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+.opt-box-val {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.btn-start {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  padding: 18px;
+  background: var(--red);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.btn-start::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+  pointer-events: none;
+}
+.btn-start:hover { background: var(--red2); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(232,0,26,0.4); }
+
+/* ── QUIZ SCREEN ── */
+.quiz-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.q-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.q-num-badge {
+  background: var(--red);
+  color: white;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 12px;
+  letter-spacing: 2px;
+}
+
+.q-topic-badge {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text3);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  padding: 5px 12px;
+  letter-spacing: 1px;
+  border-radius: 2px;
+}
+
+.q-progress-mini {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--text3);
+}
+
+/* Progress bar */
+.q-bar-wrap {
+  height: 3px;
+  background: var(--surface2);
+  margin-bottom: 36px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.q-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--red), var(--orange), var(--yellow));
+  border-radius: 2px;
+  transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* Question card */
+.question-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 36px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.question-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--red), var(--orange), transparent);
+}
+
+.q-difficulty {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+.diff-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--border2);
+}
+.diff-dot.lit { background: var(--orange); }
+
+.q-text {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--white);
+  line-height: 1.5;
+  margin-bottom: 32px;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  .options-grid { grid-template-columns: 1fr; }
+  .topic-grid { grid-template-columns: 1fr; }
+}
+
+.option-btn {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 20px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  position: relative;
+  overflow: hidden;
+}
+
+.option-btn:hover:not(:disabled) {
+  border-color: var(--blue);
+  background: rgba(0,170,255,0.06);
+}
+
+.option-key {
+  flex-shrink: 0;
+  width: 28px; height: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text3);
+  transition: all 0.15s;
+}
+
+.option-btn:hover:not(:disabled) .option-key {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: white;
+}
+
+.option-btn.correct {
+  border-color: var(--green) !important;
+  background: rgba(0,230,118,0.08) !important;
+}
+.option-btn.correct .option-key {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--bg);
+}
+.option-btn.wrong {
+  border-color: var(--red) !important;
+  background: rgba(232,0,26,0.08) !important;
+}
+.option-btn.wrong .option-key {
+  background: var(--red);
+  border-color: var(--red);
+  color: white;
+}
+.option-btn.show-correct {
+  border-color: rgba(0,230,118,0.4) !important;
+  background: rgba(0,230,118,0.04) !important;
+}
+.option-btn.show-correct .option-key {
+  border-color: var(--green);
+  color: var(--green);
+}
+.option-btn:disabled { cursor: default; }
+
+.option-icon {
+  position: absolute;
+  right: 14px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.option-btn.correct .option-icon,
+.option-btn.wrong .option-icon { opacity: 1; }
+
+/* Explanation */
+.explanation-box {
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  display: none;
+  animation: slideDown 0.3s ease;
+  border-left: 3px solid var(--green);
+}
+
+.explanation-box.wrong-exp { border-left-color: var(--red); }
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.exp-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+.wrong-exp .exp-title { color: var(--red2); }
+
+.exp-text {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.65;
+}
+
+.exp-ref {
+  margin-top: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text3);
+}
+
+/* Next button */
+.btn-next {
+  width: 100%;
+  padding: 16px;
+  background: transparent;
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  color: var(--text);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: none;
+}
+.btn-next:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+  background: rgba(0,170,255,0.05);
+}
+
+/* ── RESULTS SCREEN ── */
+.results-wrap {
+  text-align: center;
+  padding: 60px 0 40px;
+}
+
+.score-circle {
+  width: 180px; height: 180px;
+  margin: 0 auto 32px;
+  position: relative;
+}
+.score-circle svg {
+  transform: rotate(-90deg);
+  width: 180px; height: 180px;
+}
+.score-circle circle {
+  fill: none;
+  stroke-width: 8;
+}
+.sc-track { stroke: var(--surface2); }
+.sc-fill {
+  stroke-linecap: round;
+  stroke-dasharray: 502;
+  transition: stroke-dashoffset 1.5s cubic-bezier(0.4,0,0.2,1);
+}
+.score-num {
+  position: absolute;
+  inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+}
+.score-pct {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1;
+}
+.score-lbl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text3);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.result-grade {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.result-msg {
+  font-size: 15px;
+  color: var(--text2);
+  margin-bottom: 40px;
+}
+
+.result-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.rs-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+}
+.rs-val {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.rs-val.g { color: var(--green); }
+.rs-val.r { color: var(--red); }
+.rs-val.b { color: var(--blue); }
+.rs-lbl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Topic breakdown */
+.breakdown {
+  margin-bottom: 40px;
+  text-align: left;
+}
+.breakdown-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--text3);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.breakdown-item {
+  margin-bottom: 12px;
+}
+.bi-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.bi-name {
+  font-size: 13px;
+  color: var(--text);
+}
+.bi-score {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--text2);
+}
+.bi-bar {
+  height: 6px;
+  background: var(--surface2);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.bi-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 1s ease;
+}
+
+/* Missed questions section */
+.missed-section {
+  text-align: left;
+  margin-bottom: 40px;
+}
+.missed-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.missed-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--red);
+  border-radius: 6px;
+  padding: 16px 20px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.missed-item:hover { border-color: var(--red2); }
+.missed-q {
+  font-size: 14px;
+  color: var(--text);
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+.missed-answers {
+  display: none;
+}
+.missed-item.open .missed-answers { display: block; }
+.missed-your {
+  font-size: 12px;
+  color: var(--red2);
+  margin-bottom: 4px;
+}
+.missed-correct-ans {
+  font-size: 13px;
+  color: var(--green);
+  font-weight: 500;
+}
+.missed-exp-text {
+  font-size: 12px;
+  color: var(--text2);
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+.result-actions {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.btn-action {
+  padding: 14px 32px;
+  border-radius: 4px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+.btn-retry {
+  background: var(--red);
+  color: white;
+}
+.btn-retry:hover { background: var(--red2); box-shadow: 0 4px 20px rgba(232,0,26,0.4); }
+.btn-new {
+  background: transparent;
+  color: var(--blue);
+  border: 1px solid var(--blue);
+}
+.btn-new:hover { background: rgba(0,170,255,0.1); }
+
+/* Streak animation */
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+.pop { animation: pop 0.3s ease; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HEADER -->
+<header>
+  <div class="h-logo">
+    <div class="h-diamond"><span>H</span></div>
+    <div>
+      <div class="h-title">Huawei ICT Academy</div>
+      <div class="h-sub">Cloud Track — National Stage</div>
+    </div>
+  </div>
+  <div class="h-right">
+    <div class="h-stat">
+      <div class="h-stat-val c" id="h-correct">0</div>
+      <div class="h-stat-lbl">Correct</div>
+    </div>
+    <div class="h-stat">
+      <div class="h-stat-val w" id="h-wrong">0</div>
+      <div class="h-stat-lbl">Wrong</div>
+    </div>
+    <div class="timer-wrap" id="timer-wrap" style="display:none">
+      <div class="timer-ring">
+        <svg viewBox="0 0 48 48">
+          <circle class="timer-track" cx="24" cy="24" r="20"/>
+          <circle class="timer-fill" id="timer-circle" cx="24" cy="24" r="20"/>
+        </svg>
+        <div class="timer-num" id="timer-num">30</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+  <!-- ── INTRO SCREEN ── -->
+  <div class="screen active" id="screen-intro">
+    <div class="intro-hero">
+      <div class="intro-badge">🎯 Official Exam Simulator</div>
+      <h1 class="intro-title">Cloud Track<br><span>Full Quiz</span></h1>
+      <p class="intro-desc">Multiple-choice questions based on the official syllabus. Select topics and practice mode to begin.</p>
+    </div>
+
+    <div class="topic-grid" id="topic-grid">
+      <div class="topic-card selected" data-topic="cloud_basics" onclick="toggleTopic(this)">
+        <div class="tc-check">✓</div>
+        <div class="tc-icon">☁️</div>
+        <div class="tc-name">Cloud Computing</div>
+        <div class="tc-count">Basics, IaaS/PaaS/SaaS, deployment models</div>
+      </div>
+      <div class="topic-card selected" data-topic="openstack" onclick="toggleTopic(this)">
+        <div class="tc-check">✓</div>
+        <div class="tc-icon">🔧</div>
+        <div class="tc-name">OpenStack</div>
+        <div class="tc-count">Services, architecture, flows</div>
+      </div>
+      <div class="topic-card selected" data-topic="huawei_cloud" onclick="toggleTopic(this)">
+        <div class="tc-check">✓</div>
+        <div class="tc-icon">🏢</div>
+        <div class="tc-name">Huawei Cloud Stack</div>
+        <div class="tc-count">ECS, EVS, OBS, ManageOne, VPC</div>
+      </div>
+      <div class="topic-card selected" data-topic="ai_ml" onclick="toggleTopic(this)">
+        <div class="tc-check">✓</div>
+        <div class="tc-icon">🤖</div>
+        <div class="tc-name">AI / Machine Learning</div>
+        <div class="tc-count">Neural networks, training, deep learning</div>
+      </div>
+    </div>
+
+    <div class="start-options">
+      <div class="opt-box active" data-opt="count" data-val="20" onclick="setOpt(this,'count')">
+        <div class="opt-box-lbl">Questions</div>
+        <div class="opt-box-val">20</div>
+      </div>
+      <div class="opt-box" data-opt="count" data-val="40" onclick="setOpt(this,'count')">
+        <div class="opt-box-lbl">Questions</div>
+        <div class="opt-box-val">40</div>
+      </div>
+      <div class="opt-box" data-opt="count" data-val="60" onclick="setOpt(this,'count')">
+        <div class="opt-box-lbl">Questions</div>
+        <div class="opt-box-val">60</div>
+      </div>
+      <div class="opt-box active" data-opt="timer" data-val="0" onclick="setOpt(this,'timer')">
+        <div class="opt-box-lbl">Timer</div>
+        <div class="opt-box-val">Free</div>
+      </div>
+      <div class="opt-box" data-opt="timer" data-val="30" onclick="setOpt(this,'timer')">
+        <div class="opt-box-lbl">Timer</div>
+        <div class="opt-box-val">30s</div>
+      </div>
+    </div>
+
+    <button class="btn-start" onclick="startQuiz()">▶ START EXAM</button>
+  </div>
+
+  <!-- ── QUIZ SCREEN ── -->
+  <div class="screen" id="screen-quiz">
+    <div class="quiz-header">
+      <div class="q-meta">
+        <div class="q-num-badge" id="q-num-badge">P01</div>
+        <div class="q-topic-badge" id="q-topic-badge">CLOUD</div>
+      </div>
+      <div class="q-progress-mini" id="q-progress-mini">1 / 20</div>
+    </div>
+
+    <div class="q-bar-wrap">
+      <div class="q-bar-fill" id="q-bar-fill" style="width:0%"></div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-difficulty" id="q-difficulty"></div>
+      <div class="q-text" id="q-text">Loading...</div>
+      <div class="options-grid" id="options-grid"></div>
+    </div>
+
+    <div class="explanation-box" id="explanation-box">
+      <div class="exp-title" id="exp-title">✓ Correct</div>
+      <div class="exp-text" id="exp-text">—</div>
+      <div class="exp-ref" id="exp-ref"></div>
+    </div>
+
+    <button class="btn-next" id="btn-next" onclick="nextQuestion()">NEXT QUESTION →</button>
+  </div>
+
+  <!-- ── RESULTS SCREEN ── -->
+  <div class="screen" id="screen-results">
+    <div class="results-wrap">
+      <div class="score-circle">
+        <svg viewBox="0 0 180 180">
+          <circle class="sc-track" cx="90" cy="90" r="80"/>
+          <circle class="sc-fill" id="sc-fill" cx="90" cy="90" r="80" stroke-dashoffset="502"/>
+        </svg>
+        <div class="score-num">
+          <div class="score-pct" id="score-pct">—</div>
+          <div class="score-lbl">Score</div>
+        </div>
+      </div>
+      <div class="result-grade" id="result-grade">—</div>
+      <div class="result-msg" id="result-msg">—</div>
+
+      <div class="result-stats">
+        <div class="rs-card"><div class="rs-val g" id="rs-correct">0</div><div class="rs-lbl">Correct</div></div>
+        <div class="rs-card"><div class="rs-val r" id="rs-wrong">0</div><div class="rs-lbl">Wrong</div></div>
+        <div class="rs-card"><div class="rs-val b" id="rs-time">—</div><div class="rs-lbl">Timer</div></div>
+      </div>
+
+      <div class="breakdown" id="breakdown"></div>
+      <div class="missed-section" id="missed-section"></div>
+
+      <div class="result-actions">
+        <button class="btn-action btn-retry" onclick="retryWrong()">↺ RETRY WRONG ANSWERS</button>
+        <button class="btn-action btn-new" onclick="showIntro()">+ NEW QUIZ</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════════
+//  QUESTION BANK — Cloud Track Nacional
+// ════════════════════════════════════════════════════════
+const BANK = {
+
+cloud_basics: [
+  {
+    q: "What is the CORRECT description of the differences between IaaS, PaaS, and SaaS?",
+    opts: ["IaaS provides infrastructure, PaaS a development platform, SaaS ready-to-use software","IaaS is only storage, PaaS is networking, SaaS is compute","IaaS and PaaS are identical but for different organizations","SaaS is always cheaper than IaaS"],
+    ans: 0,
+    exp: "IaaS (Infrastructure as a Service) provides virtual resources like VMs and storage. PaaS provides a platform to develop and deploy apps. SaaS provides ready-to-use software accessed via browser or API.",
+    ref: "Cloud Computing Basics", diff: 2
+  },
+  {
+    q: "Which cloud deployment model shares resources among multiple organizations with similar requirements (e.g., regulatory or compliance)?",
+    opts: ["Public Cloud","Private Cloud","Hybrid Cloud","Community Cloud"],
+    ans: 3,
+    exp: "Community Cloud is shared by multiple organizations with common requirements (regulatory, security, etc.). Resources are shared but access is restricted to the community members.",
+    ref: "Cloud Deployment Models", diff: 2
+  },
+  {
+    q: "Which of the following is NOT one of the 5 essential characteristics of cloud computing defined by NIST?",
+    opts: ["On-demand self-service","Broad network access","Physical hardware ownership","Resource pooling"],
+    ans: 2,
+    exp: "The 5 NIST essential characteristics are: on-demand self-service, broad network access, resource pooling, rapid elasticity, and measured service. Physical hardware ownership contradicts the cloud model.",
+    ref: "NIST Cloud Definition", diff: 3
+  },
+  {
+    q: "In cloud computing, what does 'elasticity' mean?",
+    opts: ["The ability to migrate data between data centers","Automatically scaling resources up and down based on demand","System resilience against hardware failures","Network response time guarantee"],
+    ans: 1,
+    exp: "Elasticity means cloud resources can scale up (scale-out/up) when demand increases and scale down when it decreases, optimizing costs and performance automatically.",
+    ref: "Cloud Computing Basics", diff: 2
+  },
+  {
+    q: "Which Huawei Cloud service is classified as PaaS?",
+    opts: ["ECS (Elastic Cloud Server)","OBS (Object Storage Service)","ModelArts (AI development platform)","EVS (Elastic Volume Service)"],
+    ans: 2,
+    exp: "ModelArts is a PaaS platform for AI model development and deployment. ECS, OBS, and EVS are IaaS services because they provide raw infrastructure resources.",
+    ref: "Huawei Cloud Services", diff: 3
+  },
+  {
+    q: "Which cloud model provides maximum control and security for a single organization?",
+    opts: ["Public Cloud","Community Cloud","Private Cloud","Hybrid Cloud"],
+    ans: 2,
+    exp: "Private Cloud is dedicated to a single organization, offering maximum control, security, and customization, at higher cost and less scalability than public cloud.",
+    ref: "Cloud Deployment Models", diff: 1
+  },
+  {
+    q: "In a SaaS model, who is responsible for managing software updates?",
+    opts: ["The end user","The company IT team","The cloud provider","The OS developer"],
+    ans: 2,
+    exp: "In SaaS, the cloud provider manages everything: hardware, OS, middleware, application, and updates. The customer simply uses the application via a browser or API.",
+    ref: "Cloud Service Models", diff: 1
+  },
+  {
+    q: "What is the main financial advantage of the OPEX model over CAPEX in cloud computing?",
+    opts: ["Better hardware performance","Pay-as-you-go without large upfront capital investment","Full control over infrastructure","Better network latency"],
+    ans: 1,
+    exp: "OPEX (operational expenditure) in cloud means paying only for what you use with no large upfront capital (CAPEX) investment. This improves cash flow and reduces financial risk.",
+    ref: "Cloud Business Value", diff: 2
+  },
+  {
+    q: "Which of the following BEST describes a Hybrid Cloud?",
+    opts: ["A cloud that mixes public and private services accessed by multiple companies","A combination of on-premises private cloud and public cloud with orchestration between them","A cloud only accessible via VPN","A cloud managed by two different providers simultaneously"],
+    ans: 1,
+    exp: "Hybrid Cloud combines on-premises private cloud and public cloud, allowing data and workloads to move between them. Organizations can run sensitive workloads privately and burst to public cloud for peak demand.",
+    ref: "Cloud Deployment Models", diff: 2
+  },
+  {
+    q: "In cloud computing, what is the 'measured service' characteristic?",
+    opts: ["Cloud systems continuously monitor latency","Resource usage is metered and customers pay based on actual consumption","All cloud services have a fixed monthly fee","The cloud measures server uptime for SLA compliance"],
+    ans: 1,
+    exp: "Measured service means cloud systems automatically monitor, control, and report resource usage, enabling pay-per-use billing. This provides transparency for both provider and customer.",
+    ref: "NIST Cloud Definition", diff: 2
+  },
+],
+
+openstack: [
+  {
+    q: "What is the CORRECT sequence of services invoked when creating a VM in OpenStack?",
+    opts: ["Horizon→Nova→Keystone→Glance→Neutron→Cinder","Horizon→Keystone→Nova→Glance→Neutron→Cinder","Keystone→Horizon→Cinder→Nova→Neutron→Glance","Nova→Keystone→Glance→Horizon→Neutron→Cinder"],
+    ans: 1,
+    exp: "The flow: Horizon (UI) → Keystone (authentication) → Nova (compute request) → Glance (image retrieval) → Neutron (network port) → Cinder (block storage volume).",
+    ref: "VM Creation Flow", diff: 3
+  },
+  {
+    q: "In which OpenStack release did the Keystone Identity Service first appear?",
+    opts: ["Austin","Bexar","Essex","Diablo"],
+    ans: 2,
+    exp: "Keystone (Identity Service) first appeared in the Essex release (2012), together with Horizon (Dashboard).",
+    ref: "OpenStack Release History", diff: 2
+  },
+  {
+    q: "What is the key difference between Swift and Cinder in OpenStack?",
+    opts: ["Swift is block storage; Cinder is object storage","Swift is object storage with eventual consistency; Cinder is persistent block storage","Both are block storage for different workloads","Swift is for databases; Cinder is for file archives"],
+    ans: 1,
+    exp: "Swift is Object Storage with high availability and eventual consistency, ideal for static files and backups. Cinder is persistent Block Storage that mounts as a disk inside VMs.",
+    ref: "OpenStack Storage Services", diff: 2
+  },
+  {
+    q: "Which messaging protocol is used internally by OpenStack components for asynchronous communication?",
+    opts: ["HTTP/REST only","AMQP (e.g. RabbitMQ)","gRPC","SOAP/XML"],
+    ans: 1,
+    exp: "OpenStack uses AMQP (Advanced Message Queuing Protocol), typically via RabbitMQ, for internal asynchronous communication between services. External APIs use REST.",
+    ref: "OpenStack Architecture", diff: 3
+  },
+  {
+    q: "What is the role of the Heat service in OpenStack?",
+    opts: ["Monitoring server temperatures","Infrastructure orchestration using templates","Managing heating units in the data center","Load balancing network traffic"],
+    ans: 1,
+    exp: "Heat is OpenStack's orchestration service. It describes infrastructure as code using HOT (Heat Orchestration Templates), compatible with AWS CloudFormation format.",
+    ref: "OpenStack Orchestration", diff: 2
+  },
+  {
+    q: "What is the MINIMUM number of controller nodes recommended for a production OpenStack deployment to ensure High Availability?",
+    opts: ["1 (single node is enough)","2 (active-passive)","3 (minimum quorum)","5 (for extra redundancy)"],
+    ans: 2,
+    exp: "A minimum of 3 controller nodes achieves quorum in the HA cluster. With 2 nodes there is a split-brain risk; with 3 nodes you can tolerate the failure of 1 node.",
+    ref: "OpenStack HA Architecture", diff: 3
+  },
+  {
+    q: "Which OpenStack service is responsible for the full lifecycle management of virtual machines?",
+    opts: ["Glance","Neutron","Nova","Cinder"],
+    ans: 2,
+    exp: "Nova (Compute Service) manages the entire VM lifecycle: create, boot, suspend, migrate, resize, and delete instances.",
+    ref: "OpenStack Compute", diff: 1
+  },
+  {
+    q: "OpenStack is described as 'stateless'. What does this mean?",
+    opts: ["It cannot store persistent data","It stores no local state — all data lives in the database","It only works with ephemeral storage","It has no RAM of its own"],
+    ans: 1,
+    exp: "OpenStack stateless architecture means each service process holds no local state. All state is stored in the database (MySQL/MariaDB), enabling horizontal scalability.",
+    ref: "OpenStack Design Philosophy", diff: 3
+  },
+  {
+    q: "Which two services were introduced together in the OpenStack 'Folsom' release?",
+    opts: ["Nova and Swift","Keystone and Horizon","Cinder and Neutron","Heat and Ceilometer"],
+    ans: 2,
+    exp: "The Folsom release (2012) introduced Cinder (Block Storage) and Neutron (SDN Networking), two of the most critical OpenStack additions.",
+    ref: "OpenStack Release History", diff: 2
+  },
+  {
+    q: "Which OpenStack service manages virtual networks, ports, routers, and security groups?",
+    opts: ["Nova","Glance","Neutron","Swift"],
+    ans: 2,
+    exp: "Neutron implements Software Defined Networking (SDN) in OpenStack: virtual networks, subnets, ports, routers, floating IPs, and security groups.",
+    ref: "OpenStack Networking", diff: 1
+  },
+  {
+    q: "OpenStack is best described as which type of platform?",
+    opts: ["A hypervisor platform","A cloud operating system providing IaaS","A container orchestration system","A bare-metal provisioning tool"],
+    ans: 1,
+    exp: "OpenStack is a 'cloud operating system' — it manages large pools of compute, storage, and networking via APIs providing IaaS. It is NOT a hypervisor itself.",
+    ref: "OpenStack Overview", diff: 2
+  },
+  {
+    q: "Which two organizations jointly launched OpenStack as an open-source project in July 2010?",
+    opts: ["Google and IBM","NASA and Rackspace","Microsoft and Cisco","Red Hat and Ubuntu"],
+    ans: 1,
+    exp: "NASA (technical challenges with their Nebula project) and Rackspace (second-largest provider) jointly announced OpenStack in July 2010 as an open-source cloud platform to benchmark against AWS.",
+    ref: "OpenStack History", diff: 2
+  },
+],
+
+huawei_cloud: [
+  {
+    q: "How is HUAWEI CLOUD Stack best described in relation to OpenStack?",
+    opts: ["A completely independent fork of OpenStack","Vanilla OpenStack with no modifications","OpenStack core + Huawei proprietary layers (ManageOne, OperationCenter, etc.)","A Kubernetes-based replacement for OpenStack"],
+    ans: 2,
+    exp: "HUAWEI CLOUD Stack is Huawei private cloud solution combining the open-source OpenStack core with proprietary layers: ManageOne ServiceCenter, ManageOne OperationCenter, and other Huawei components.",
+    ref: "HUAWEI CLOUD Stack Architecture", diff: 2
+  },
+  {
+    q: "What is the name of Huawei Cloud compute (VM) service?",
+    opts: ["CVM (Cloud Virtual Machine)","ECS (Elastic Cloud Server)","IVM (Instance Virtual Machine)","VCS (Virtual Cloud Server)"],
+    ans: 1,
+    exp: "ECS (Elastic Cloud Server) is Huawei Cloud compute service, equivalent to AWS EC2 or GCP Compute Engine.",
+    ref: "Huawei Cloud Compute", diff: 1
+  },
+  {
+    q: "Which Huawei Cloud service provides object storage?",
+    opts: ["EVS (Elastic Volume Service)","SFS (Scalable File Service)","OBS (Object Storage Service)","DCS (Distributed Cache Service)"],
+    ans: 2,
+    exp: "OBS (Object Storage Service) is Huawei Cloud object storage. EVS is block storage, SFS is file storage, DCS is distributed cache.",
+    ref: "Huawei Cloud Storage", diff: 1
+  },
+  {
+    q: "What is the primary function of ManageOne OperationCenter in HUAWEI CLOUD Stack?",
+    opts: ["Service catalog management and provisioning","Centralized monitoring, alarms, O&M operations, and fault diagnosis","Identity and access management","Billing and resource metering"],
+    ans: 1,
+    exp: "ManageOne OperationCenter handles operations and maintenance: centralized resource monitoring, alarm management, O&M operations, and fault diagnosis.",
+    ref: "ManageOne OperationCenter", diff: 2
+  },
+  {
+    q: "Which Huawei Cloud service provides persistent block storage (equivalent to OpenStack Cinder)?",
+    opts: ["OBS (Object Storage Service)","SFS (Scalable File Service)","EVS (Elastic Volume Service)","DDS (Document Database Service)"],
+    ans: 2,
+    exp: "EVS (Elastic Volume Service) is Huawei Cloud persistent block storage, equivalent to Cinder in OpenStack or EBS in AWS.",
+    ref: "Huawei Cloud Storage", diff: 1
+  },
+  {
+    q: "What is a VPC (Virtual Private Cloud) in Huawei Cloud?",
+    opts: ["A VM with high CPU capacity","An isolated private virtual network within the public cloud","An automatic backup service","A type of shared storage"],
+    ans: 1,
+    exp: "A VPC is an isolated private virtual network within Huawei Cloud. It lets you define IP ranges, subnets, route tables, and security — similar to an on-premises network.",
+    ref: "Huawei Cloud Networking", diff: 2
+  },
+  {
+    q: "What is the function of ELB (Elastic Load Balance) in Huawei Cloud?",
+    opts: ["Automatically distribute incoming traffic across multiple backend servers","Manage elastic storage volumes","Control network access permissions","Autoscale CPU resources of a single VM"],
+    ans: 0,
+    exp: "ELB automatically distributes incoming traffic across multiple backend ECS instances, improving availability and scalability of applications.",
+    ref: "Huawei Cloud ELB", diff: 2
+  },
+  {
+    q: "What is the difference between an EIP (Elastic IP) and a private IP in Huawei Cloud?",
+    opts: ["There is no difference","EIP is a static public IP accessible from the Internet; private IP is only accessible within the VPC","EIP is faster than private IP","Private IPs can be shared across multiple VPCs"],
+    ans: 1,
+    exp: "An EIP is a static public IP that can be bound to cloud resources for Internet access. Private IPs are only reachable inside the VPC or through dedicated connections.",
+    ref: "Huawei Cloud Networking", diff: 2
+  },
+  {
+    q: "What is ManageOne ServiceCenter responsible for in HUAWEI CLOUD Stack?",
+    opts: ["Centralized monitoring and alarms","Service catalog, tenant management, quota management, and provisioning","Physical server hardware management","Database administration"],
+    ans: 1,
+    exp: "ManageOne ServiceCenter handles the business layer: service catalog, tenant management, quota allocation, and resource provisioning.",
+    ref: "ManageOne ServiceCenter", diff: 2
+  },
+  {
+    q: "What is the minimum number of Availability Zones (AZs) recommended for a High Availability architecture in Huawei Cloud?",
+    opts: ["1 AZ is sufficient","2 AZs in the same region","3 AZs in different regions","5 AZs distributed globally"],
+    ans: 1,
+    exp: "At least 2 AZs within the same region are recommended for HA. AZs are physically separate data centers with low latency between them, providing fault isolation.",
+    ref: "Huawei Cloud HA Architecture", diff: 2
+  },
+  {
+    q: "Which Huawei Cloud service is used for Identity and Access Management?",
+    opts: ["IAM (Identity and Access Management)","KeyStar","STS Service","Access Manager"],
+    ans: 0,
+    exp: "Huawei Cloud uses IAM (Identity and Access Management) to manage users, user groups, roles, permissions, and access policies for cloud resources.",
+    ref: "Huawei Cloud IAM", diff: 1
+  },
+],
+
+ai_ml: [
+  {
+    q: "Which statement CORRECTLY describes the relationship between Artificial Intelligence, Machine Learning, and Deep Learning?",
+    opts: ["They are three independent, unrelated technologies","Deep Learning ⊂ Machine Learning ⊂ Artificial Intelligence","Machine Learning ⊂ Deep Learning ⊂ Artificial Intelligence","Artificial Intelligence ⊂ Machine Learning ⊂ Deep Learning"],
+    ans: 1,
+    exp: "Deep Learning is a subset of Machine Learning (using deep neural networks), which is itself a subset of Artificial Intelligence (the broader field of making machines intelligent).",
+    ref: "AI/ML Fundamentals", diff: 1
+  },
+  {
+    q: "What is the PRIMARY cause of overfitting in a Machine Learning model?",
+    opts: ["The model is too simple","The training dataset is too large","The model memorizes noise in the training set instead of learning general patterns","The learning rate is too low"],
+    ans: 2,
+    exp: "Overfitting occurs when the model is too complex and memorizes details and noise of the training set. It performs excellently on training data but poorly on unseen test data (high variance).",
+    ref: "Overfitting / Underfitting", diff: 2
+  },
+  {
+    q: "Which of the following techniques does NOT help prevent overfitting?",
+    opts: ["Dropout","Increasing model complexity (adding more layers/neurons)","Early stopping","Data augmentation"],
+    ans: 1,
+    exp: "Increasing model complexity worsens overfitting. Dropout, early stopping, and data augmentation are regularization techniques that effectively reduce overfitting.",
+    ref: "Regularization Techniques", diff: 2
+  },
+  {
+    q: "What is the main problem with the Sigmoid activation function in deep neural networks?",
+    opts: ["It cannot process negative values","Vanishing gradient — gradients approach zero in deep layers","It is computationally too expensive","It is incompatible with backpropagation"],
+    ans: 1,
+    exp: "Sigmoid saturates at its extremes (output near 0 or 1), causing gradients to approach zero. In deep networks this prevents weight updates in early layers (vanishing gradient problem).",
+    ref: "Activation Functions", diff: 2
+  },
+  {
+    q: "Why is ReLU preferred over Sigmoid in deep networks?",
+    opts: ["ReLU always outputs values between 0 and 1","ReLU avoids the vanishing gradient problem and has lower computational cost","ReLU works better only for binary classification","ReLU has a continuous derivative at all points"],
+    ans: 1,
+    exp: "ReLU (f(x) = max(0,x)) does not saturate for positive values, avoiding vanishing gradient. It is also computationally simpler than Sigmoid or Tanh.",
+    ref: "Activation Functions", diff: 2
+  },
+  {
+    q: "What are the three main types of Machine Learning?",
+    opts: ["Active, passive, and semi-passive learning","Supervised, unsupervised, and reinforcement learning","Online, batch, and mini-batch learning","Linear, non-linear, and polynomial learning"],
+    ans: 1,
+    exp: "The three paradigms are: Supervised Learning (labeled data), Unsupervised Learning (unlabeled data, finds patterns), and Reinforcement Learning (learns through rewards in an environment).",
+    ref: "ML Learning Paradigms", diff: 1
+  },
+  {
+    q: "What is the purpose of the Validation Set during model training?",
+    opts: ["To train the model with additional data","To evaluate the model and tune hyperparameters during training","To test final model performance after training","To generate synthetic data to augment the dataset"],
+    ans: 1,
+    exp: "The Validation Set is used during training to evaluate the model and tune hyperparameters (learning rate, number of layers, etc.) without contaminating the Test Set.",
+    ref: "Dataset Splitting", diff: 2
+  },
+  {
+    q: "What does the Dropout algorithm do during neural network training?",
+    opts: ["Permanently removes neurons with the lowest weights","Randomly deactivates neurons in each iteration to prevent co-adaptation","Reduces the learning rate when loss stops improving","Normalizes activation values per mini-batch"],
+    ans: 1,
+    exp: "Dropout randomly deactivates a fraction of neurons in each forward pass during training, forcing the network to learn more robust representations. The full network is used at inference time.",
+    ref: "Regularization — Dropout", diff: 2
+  },
+  {
+    q: "What is the key difference between Batch Gradient Descent and Stochastic Gradient Descent (SGD)?",
+    opts: ["Batch GD uses the entire dataset per update; SGD uses a single sample or mini-batch","They are identical — only the name differs","SGD always converges slower than Batch GD","Batch GD is for classification; SGD is only for regression"],
+    ans: 0,
+    exp: "Batch GD uses the full dataset per update (stable but slow for large data). SGD uses a single sample or mini-batch per update (faster, noisier, better memory efficiency and generalization).",
+    ref: "Gradient Descent Variants", diff: 2
+  },
+  {
+    q: "What is Data Augmentation and when is it typically used?",
+    opts: ["A technique to reduce dataset size by removing duplicates","A method to increase training set diversity by applying transformations to existing data","A process of normalizing numerical features","A technique to balance class distribution in the test set"],
+    ans: 1,
+    exp: "Data Augmentation creates new training examples by applying transformations (rotation, flip, zoom for images; synonym replacement for text). Used when the dataset is small or the model is overfitting.",
+    ref: "Data Augmentation", diff: 2
+  },
+  {
+    q: "Which statement BEST describes Backpropagation?",
+    opts: ["An algorithm that trains the network by feeding data from last layer to first","An algorithm that computes loss gradients w.r.t. weights by propagating the error backward from output to input","A technique to initialize neural network weights","A method for selecting the optimal network architecture"],
+    ans: 1,
+    exp: "Backpropagation uses the chain rule to compute the gradient of the loss function with respect to each weight, propagating the error from output to input layers. These gradients drive gradient descent.",
+    ref: "Backpropagation", diff: 2
+  },
+  {
+    q: "What is the 'Curse of Dimensionality'?",
+    opts: ["A problem that occurs when the model has too many hidden layers","A phenomenon where the data volume needed grows exponentially as the number of features increases","An error that occurs when using too many training epochs","A memory issue when matrices are too large"],
+    ans: 1,
+    exp: "The curse of dimensionality: as the number of features/dimensions increases, the data space becomes so sparse that exponentially more samples are needed for meaningful statistical representation.",
+    ref: "Dimensionality", diff: 3
+  },
+  {
+    q: "What are the three subsets used in dataset splitting for machine learning?",
+    opts: ["Input set, Output set, Validation set","Training set, Validation set, Test set","Feature set, Label set, Test set","Development set, Staging set, Production set"],
+    ans: 1,
+    exp: "Datasets are split into: Training set (train the model), Validation set (tune hyperparameters), and Test set (evaluate final performance on unseen data).",
+    ref: "Dataset Splitting", diff: 1
+  },
+  {
+    q: "Which gradient descent variant uses momentum to accelerate training and dampen oscillations?",
+    opts: ["Vanilla gradient descent","Momentum gradient descent","Standard SGD without momentum","Coordinate descent"],
+    ans: 1,
+    exp: "Momentum GD accumulates a velocity vector in directions of persistent gradient reduction, accelerating convergence and dampening oscillations compared to vanilla gradient descent.",
+    ref: "Gradient Descent Methods", diff: 2
+  },
+],
+
+};
+
+// ════════════════════════════════════════════════════════
+//  QUIZ STATE
+// ════════════════════════════════════════════════════════
+let state = {
+  questions: [],
+  current: 0,
+  correct: 0,
+  wrong: 0,
+  answered: false,
+  selectedTopics: ['cloud_basics','openstack','huawei_cloud','ai_ml'],
+  questionCount: 20,
+  timerSecs: 0,
+  timerInterval: null,
+  timerLeft: 30,
+  startTime: null,
+  missedQ: [],
+  topicStats: {},
+};
+
+let opts = { count: 20, timer: 0 };
+
+function toggleTopic(el) {
+  el.classList.toggle('selected');
+  const chk = el.querySelector('.tc-check');
+  chk.textContent = el.classList.contains('selected') ? '✓' : '';
+}
+
+function setOpt(el, type) {
+  document.querySelectorAll(`[data-opt="${type}"]`).forEach(e => e.classList.remove('active'));
+  el.classList.add('active');
+  opts[type] = parseInt(el.dataset.val);
+}
+
+function startQuiz() {
+  const selected = [...document.querySelectorAll('.topic-card.selected')].map(e => e.dataset.topic);
+  if (selected.length === 0) { alert('Select at least one topic'); return; }
+
+  // Gather questions from selected topics
+  let pool = [];
+  selected.forEach(t => { if (BANK[t]) pool = pool.concat(BANK[t].map(q => ({...q, topic: t}))); });
+
+  // Shuffle
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+
+  const count = Math.min(opts.count, pool.length);
+  state.questions = pool.slice(0, count);
+  state.current = 0;
+  state.correct = 0;
+  state.wrong = 0;
+  state.answered = false;
+  state.timerSecs = opts.timer;
+  state.startTime = Date.now();
+  state.missedQ = [];
+  state.topicStats = {};
+  selected.forEach(t => state.topicStats[t] = { correct: 0, total: 0 });
+
+  updateHeaderStats();
+  showScreen('screen-quiz');
+  renderQuestion();
+
+  if (state.timerSecs > 0) {
+    document.getElementById('timer-wrap').style.display = '';
+  } else {
+    document.getElementById('timer-wrap').style.display = 'none';
+  }
+}
+
+function renderQuestion() {
+  clearTimer();
+  const q = state.questions[state.current];
+  state.answered = false;
+
+  const total = state.questions.length;
+  const idx = state.current;
+
+  // Badge
+  const topicNames = { cloud_basics: 'CLOUD', openstack: 'OPENSTACK', huawei_cloud: 'HUAWEI', ai_ml: 'AI/ML' };
+  document.getElementById('q-num-badge').textContent = `P${String(idx+1).padStart(2,'0')}`;
+  document.getElementById('q-topic-badge').textContent = topicNames[q.topic] || q.topic;
+  document.getElementById('q-progress-mini').textContent = `${idx+1} / ${total}`;
+
+  // Progress bar
+  document.getElementById('q-bar-fill').style.width = `${(idx / total) * 100}%`;
+
+  // Difficulty dots
+  const diffEl = document.getElementById('q-difficulty');
+  diffEl.innerHTML = '';
+  for (let i = 0; i < 3; i++) {
+    const d = document.createElement('div');
+    d.className = 'diff-dot' + (i < q.diff ? ' lit' : '');
+    diffEl.appendChild(d);
+  }
+
+  // Question
+  document.getElementById('q-text').textContent = q.q;
+
+  // Options
+  const grid = document.getElementById('options-grid');
+  grid.innerHTML = '';
+  const keys = ['A','B','C','D'];
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="option-key">${keys[i]}</span><span>${opt}</span><span class="option-icon"></span>`;
+    btn.onclick = () => selectOption(i, btn);
+    grid.appendChild(btn);
+  });
+
+  // Hide explanation & next
+  document.getElementById('explanation-box').style.display = 'none';
+  document.getElementById('btn-next').style.display = 'none';
+
+  // Timer
+  if (state.timerSecs > 0) startTimer();
+}
+
+function selectOption(idx, btn) {
+  if (state.answered) return;
+  state.answered = true;
+  clearTimer();
+
+  const q = state.questions[state.current];
+  const correct = q.ans === idx;
+  const btns = document.querySelectorAll('.option-btn');
+
+  btns.forEach(b => b.disabled = true);
+
+  // Mark selected
+  if (correct) {
+    btn.classList.add('correct');
+    btn.querySelector('.option-icon').textContent = '✓';
+    state.correct++;
+    document.getElementById('h-correct').textContent = state.correct;
+    document.getElementById('h-correct').classList.add('pop');
+    setTimeout(() => document.getElementById('h-correct').classList.remove('pop'), 300);
+    if (state.topicStats[q.topic]) state.topicStats[q.topic].correct++;
+  } else {
+    btn.classList.add('wrong');
+    btn.querySelector('.option-icon').textContent = '✗';
+    btns[q.ans].classList.add('show-correct');
+    state.wrong++;
+    document.getElementById('h-wrong').textContent = state.wrong;
+    state.missedQ.push({ ...q, yourAnswer: q.opts[idx] });
+  }
+
+  if (state.topicStats[q.topic]) state.topicStats[q.topic].total++;
+
+  // Explanation
+  const expBox = document.getElementById('explanation-box');
+  expBox.style.display = 'block';
+  expBox.className = 'explanation-box' + (correct ? '' : ' wrong-exp');
+  document.getElementById('exp-title').textContent = correct ? '✓ Correct!' : '✗ Incorrect';
+  document.getElementById('exp-text').textContent = q.exp;
+  document.getElementById('exp-ref').textContent = q.ref ? `Referencia: ${q.ref}` : '';
+
+  document.getElementById('btn-next').style.display = 'block';
+}
+
+function nextQuestion() {
+  state.current++;
+  if (state.current >= state.questions.length) {
+    showResults();
+  } else {
+    renderQuestion();
+  }
+}
+
+// Timer
+function startTimer() {
+  state.timerLeft = state.timerSecs;
+  updateTimerUI();
+  state.timerInterval = setInterval(() => {
+    state.timerLeft--;
+    updateTimerUI();
+    if (state.timerLeft <= 0) {
+      clearTimer();
+      timeOut();
+    }
+  }, 1000);
+}
+
+function updateTimerUI() {
+  const pct = state.timerLeft / state.timerSecs;
+  const circumference = 126;
+  const offset = circumference * (1 - pct);
+  const circle = document.getElementById('timer-circle');
+  const numEl = document.getElementById('timer-num');
+  if (circle) {
+    circle.style.strokeDashoffset = offset;
+    circle.style.stroke = state.timerLeft <= 10 ? '#ff1a35' : '#00aaff';
+  }
+  if (numEl) numEl.textContent = state.timerLeft;
+}
+
+function clearTimer() {
+  if (state.timerInterval) { clearInterval(state.timerInterval); state.timerInterval = null; }
+}
+
+function timeOut() {
+  if (state.answered) return;
+  state.answered = true;
+  const q = state.questions[state.current];
+  const btns = document.querySelectorAll('.option-btn');
+  btns.forEach(b => b.disabled = true);
+  btns[q.ans].classList.add('show-correct');
+  state.wrong++;
+  document.getElementById('h-wrong').textContent = state.wrong;
+  state.missedQ.push({ ...q, yourAnswer: '(Timer agotado)' });
+  if (state.topicStats[q.topic]) state.topicStats[q.topic].total++;
+
+  const expBox = document.getElementById('explanation-box');
+  expBox.style.display = 'block';
+  expBox.className = 'explanation-box wrong-exp';
+  document.getElementById('exp-title').textContent = '⏱ Timer agotado';
+  document.getElementById('exp-text').textContent = q.exp;
+  document.getElementById('btn-next').style.display = 'block';
+}
+
+// Results
+function showResults() {
+  clearTimer();
+  const total = state.questions.length;
+  const pct = Math.round((state.correct / total) * 100);
+  const elapsed = Math.round((Date.now() - state.startTime) / 1000);
+  const mins = Math.floor(elapsed / 60);
+  const secs = elapsed % 60;
+
+  document.getElementById('rs-correct').textContent = state.correct;
+  document.getElementById('rs-wrong').textContent = state.wrong;
+  document.getElementById('rs-time').textContent = `${mins}:${String(secs).padStart(2,'0')}`;
+
+  const pctEl = document.getElementById('score-pct');
+  pctEl.textContent = pct + '%';
+  const colors = pct >= 80 ? '#00e676' : pct >= 60 ? '#ffcc00' : '#e8001a';
+  pctEl.style.color = colors;
+
+  // Circle animation
+  const circumference = 502;
+  const offset = circumference * (1 - pct / 100);
+  const fill = document.getElementById('sc-fill');
+  fill.style.stroke = colors;
+  setTimeout(() => { fill.style.strokeDashoffset = offset; }, 100);
+
+  // Grade
+  let grade, msg;
+  if (pct >= 90) { grade = '🏆 Excellent'; msg = 'Ready for the national stage!'; }
+  else if (pct >= 75) { grade = '⭐ Very Good'; msg = 'Solid result — review your wrong answers.'; }
+  else if (pct >= 60) { grade = '📚 Good'; msg = 'Good progress — keep studying!'; }
+  else { grade = '💪 Keep Practicing'; msg = 'Review the core concepts and try again.'; }
+
+  document.getElementById('result-grade').textContent = grade;
+  document.getElementById('result-grade').style.color = colors;
+  document.getElementById('result-msg').textContent = msg;
+
+  // Topic breakdown
+  const topicNames = { cloud_basics: '☁️ Cloud Computing', openstack: '🔧 OpenStack', huawei_cloud: '🏢 Huawei Cloud', ai_ml: '🤖 AI / ML' };
+  const bd = document.getElementById('breakdown');
+  bd.innerHTML = '<div class="breakdown-title">Performance by Topic</div>';
+  Object.entries(state.topicStats).forEach(([t, s]) => {
+    if (s.total === 0) return;
+    const p = Math.round((s.correct / s.total) * 100);
+    const c = p >= 75 ? '#00e676' : p >= 50 ? '#ffcc00' : '#e8001a';
+    bd.innerHTML += `
+      <div class="breakdown-item">
+        <div class="bi-header">
+          <span class="bi-name">${topicNames[t] || t}</span>
+          <span class="bi-score">${s.correct}/${s.total} (${p}%)</span>
+        </div>
+        <div class="bi-bar"><div class="bi-fill" style="width:0%;background:${c}" data-w="${p}"></div></div>
+      </div>`;
+  });
+
+  // Missed questions
+  const ms = document.getElementById('missed-section');
+  ms.innerHTML = '';
+  if (state.missedQ.length > 0) {
+    ms.innerHTML = `<div class="missed-title">⚠ Questions Wrong (${state.missedQ.length})</div>`;
+    state.missedQ.forEach((q, i) => {
+      ms.innerHTML += `
+        <div class="missed-item" onclick="this.classList.toggle('open')">
+          <div class="missed-q">${i+1}. ${q.q}</div>
+          <div class="missed-answers">
+            <div class="missed-your">Your answer: ${q.yourAnswer}</div>
+            <div class="missed-correct-ans">✓ Correcta: ${q.opts[q.ans]}</div>
+            <div class="missed-exp-text">${q.exp}</div>
+          </div>
+        </div>`;
+    });
+  }
+
+  showScreen('screen-results');
+
+  // Animate bars
+  setTimeout(() => {
+    document.querySelectorAll('.bi-fill').forEach(b => {
+      b.style.width = b.dataset.w + '%';
+    });
+  }, 200);
+}
+
+function retryWrong() {
+  if (state.missedQ.length === 0) { showIntro(); return; }
+  state.questions = state.missedQ.map(q => ({...q}));
+  state.current = 0;
+  state.correct = 0;
+  state.wrong = 0;
+  state.answered = false;
+  state.startTime = Date.now();
+  state.missedQ = [];
+  const prevTopicStats = {};
+  state.questions.forEach(q => { if (!prevTopicStats[q.topic]) prevTopicStats[q.topic] = { correct: 0, total: 0 }; });
+  state.topicStats = prevTopicStats;
+  updateHeaderStats();
+  showScreen('screen-quiz');
+  renderQuestion();
+}
+
+function showIntro() {
+  clearTimer();
+  document.getElementById('h-correct').textContent = 0;
+  document.getElementById('h-wrong').textContent = 0;
+  document.getElementById('timer-wrap').style.display = 'none';
+  showScreen('screen-intro');
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateHeaderStats() {
+  document.getElementById('h-correct').textContent = state.correct;
+  document.getElementById('h-wrong').textContent = state.wrong;
+}
+</script>
+</body>
+</html>
